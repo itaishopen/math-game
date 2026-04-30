@@ -11,7 +11,8 @@
 .correct   { background: #dcfce7; border: 2px solid #bbf7d0; }
 .incorrect { background: #fee2e2; border: 2px solid #fecaca; animation: shake 0.35s ease; }
 
-.icon      { font-size: 2.8rem; line-height: 1; }
+.icon      { display: flex; align-items: center; justify-content: center; }
+.btnIcon   { vertical-align: middle; margin-right: 6px; }
 .headline  { font-size: 1.35rem; font-weight: 900; color: var(--text); }
 .points    { font-size: 1.1rem;  font-weight: 800; color: var(--green); }
 

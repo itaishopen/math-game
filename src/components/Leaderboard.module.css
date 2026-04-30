@@ -1,5 +1,7 @@
 .card { gap: 16px; }
 
+.titleIcon { vertical-align: middle; margin-right: 8px; }
+
 .empty {
   text-align: center;
   color: var(--text-muted);

@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import { useLang } from '../i18n/LangContext.jsx'
 import { OPERATORS } from '../constants/operators.js'
 import styles from './CustomGameSetup.module.css'
 
 export default function CustomGameSetup({ onStart, onBack }) {
-  const [count,     setCount]     = useState(3)
-  const [operators, setOperators] = useState(['+', '-'])
-  const [error,     setError]     = useState('')
+  const { t } = useLang()
+  const [count,         setCount]         = useState(3)
+  const [operators,     setOperators]     = useState(['+', '-'])
+  const [allowNegative, setAllowNegative] = useState(false)
+  const [error,         setError]         = useState('')
 
   function toggleOp(id) {
     setError('')
@@ -16,20 +19,20 @@ export default function CustomGameSetup({ onStart, onBack }) {
 
   function handleStart() {
     if (operators.length === 0) {
-      setError('Please select at least one operator.')
+      setError(t('customSetup.errorNoOp'))
       return
     }
-    onStart({ count, operators, numRange: [1, 12] })
+    onStart({ count, operators, numRange: [1, 12], allowNegative })
   }
 
   return (
     <div className="screen-card">
-      <button className="back-btn" onClick={onBack}>← Back</button>
-      <h2 className="screen-title">Custom Mode</h2>
+      <button className="back-btn" onClick={onBack}>{t('back')}</button>
+      <h2 className="screen-title">{t('customSetup.title')}</h2>
 
       <div className={styles.section}>
         <label className={styles.label}>
-          Number of values: <strong>{count}</strong>
+          {t('customSetup.valueCount')} <strong>{count}</strong>
         </label>
         <input
           type="range"
@@ -41,15 +44,13 @@ export default function CustomGameSetup({ onStart, onBack }) {
         />
         <div className={styles.ticks}>
           {[2, 3, 4, 5, 6].map((n) => (
-            <span key={n} className={n === count ? styles.tickActive : ''}>
-              {n}
-            </span>
+            <span key={n} className={n === count ? styles.tickActive : ''}>{n}</span>
           ))}
         </div>
       </div>
 
       <div className={styles.section}>
-        <label className={styles.label}>Available operators:</label>
+        <label className={styles.label}>{t('customSetup.operators')}</label>
         <div className={styles.toggleRow}>
           {OPERATORS.map((op) => (
             <button
@@ -64,10 +65,21 @@ export default function CustomGameSetup({ onStart, onBack }) {
         </div>
       </div>
 
+      <div className={styles.section}>
+        <label className={styles.label}>{t('customSetup.options')}</label>
+        <button
+          className={`${styles.optionToggle} ${allowNegative ? styles.optionToggleOn : ''}`}
+          onClick={() => setAllowNegative((v) => !v)}
+        >
+          <span className={styles.optionCheck}>{allowNegative ? '✓' : ''}</span>
+          {t('customSetup.allowNegative')}
+        </button>
+      </div>
+
       {error && <p className={styles.errorMsg}>{error}</p>}
 
       <button className="btn btn-primary btn-xl" onClick={handleStart}>
-        Start Game →
+        {t('customSetup.startGame')}
       </button>
     </div>
   )

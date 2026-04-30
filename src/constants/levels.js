@@ -1,7 +1,7 @@
 export const LEVELS = [
   {
     id:    'easy',
-    emoji: '🌱',
+    icon:  'sprout',
     label: 'Easy',
     desc:  '2 numbers · + and −',
     stars: 1,
@@ -9,7 +9,7 @@ export const LEVELS = [
   },
   {
     id:    'medium',
-    emoji: '🔥',
+    icon:  'fire',
     label: 'Medium',
     desc:  '3 numbers · + − ×',
     stars: 2,
@@ -17,7 +17,7 @@ export const LEVELS = [
   },
   {
     id:    'hard',
-    emoji: '⚡',
+    icon:  'lightning',
     label: 'Hard',
     desc:  '4 numbers · + − × ÷',
     stars: 3,
@@ -25,7 +25,7 @@ export const LEVELS = [
   },
   {
     id:    'custom',
-    emoji: '⚙️',
+    icon:  'gear',
     label: 'Custom',
     desc:  'Choose your own rules',
     stars: 0,

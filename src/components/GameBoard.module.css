@@ -43,7 +43,7 @@
   max-width: 440px;
 }
 
-.trophy { font-size: 5rem; animation: bounce 2s ease-in-out infinite; }
+.trophy { width: 80px; height: 80px; animation: bounce 2s ease-in-out infinite; }
 .title  { font-size: 2.2rem; font-weight: 900; }
 .mode   { font-weight: 700; color: var(--text-muted); margin-top: -12px; text-transform: capitalize; }
 

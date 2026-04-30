@@ -1,12 +1,14 @@
+import { useLang } from '../i18n/LangContext.jsx'
 import { OPERATORS } from '../constants/operators.js'
 import styles from './OperatorPicker.module.css'
 
 export default function OperatorPicker({ allowedOperators, onSelect, disabled }) {
+  const { t } = useLang()
   const ops = OPERATORS.filter((o) => allowedOperators.includes(o.id))
 
   return (
     <div className={styles.picker}>
-      <p className={styles.hint}>Tap an operator to place it in the active slot</p>
+      <p className={styles.hint}>{t('operatorPicker.hint')}</p>
       <div className={styles.row}>
         {ops.map((op) => (
           <button

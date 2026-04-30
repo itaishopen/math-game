@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import { LangProvider, useLang } from './i18n/LangContext.jsx'
 import StartScreen     from './components/StartScreen.jsx'
 import LevelSelect     from './components/LevelSelect.jsx'
 import CustomGameSetup from './components/CustomGameSetup.jsx'
 import GameBoard       from './components/GameBoard.jsx'
 import Leaderboard     from './components/Leaderboard.jsx'
 
-export default function App() {
+function AppContent() {
+  const { lang } = useLang()
   const [screen,     setScreen]     = useState('start')
   const [gameConfig, setGameConfig] = useState(null)
 
@@ -24,7 +26,7 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className="app" dir={lang === 'he' ? 'rtl' : 'ltr'}>
       {screen === 'start' && (
         <StartScreen
           onPlay={() => setScreen('levelSelect')}
@@ -60,5 +62,13 @@ export default function App() {
         <Leaderboard onBack={() => setScreen('start')} />
       )}
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <AppContent />
+    </LangProvider>
   )
 }

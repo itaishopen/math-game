@@ -15,4 +15,3 @@ export const LEVEL_CONFIGS = {
   hard:   { count: 4, operators: ['+', '-', '*', '/'], numRange: [2, 12] },
 }
 
-export const RANK_MEDALS = ['🥇', '🥈', '🥉']

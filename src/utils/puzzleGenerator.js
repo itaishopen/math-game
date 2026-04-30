@@ -19,19 +19,21 @@ function randomItem(arr) {
  * @returns {{ numbers, operators, target, allowedOperators, level }}
  */
 export function generatePuzzle(levelOrConfig) {
-  let count, allowedOperators, numRange, level
+  let count, allowedOperators, numRange, level, allowNegative
 
   if (typeof levelOrConfig === 'string') {
-    const cfg    = LEVEL_CONFIGS[levelOrConfig]
+    const cfg        = LEVEL_CONFIGS[levelOrConfig]
     count            = cfg.count
     allowedOperators = cfg.operators
     numRange         = cfg.numRange
     level            = levelOrConfig
+    allowNegative    = level === 'hard'   // only hard allows negative targets
   } else {
     count            = levelOrConfig.count
     allowedOperators = levelOrConfig.operators
     numRange         = levelOrConfig.numRange ?? [1, 12]
     level            = 'custom'
+    allowNegative    = levelOrConfig.allowNegative === true
   }
 
   for (let attempt = 0; attempt < 500; attempt++) {
@@ -43,8 +45,8 @@ export function generatePuzzle(levelOrConfig) {
     if (Math.abs(result - Math.round(result)) > 1e-9) continue   // must be integer
     const target = Math.round(result)
 
-    if (level === 'easy' && target < 0)  continue  // no negatives for easy
-    if (target < -99 || target > 999)    continue  // keep target friendly
+    if (!allowNegative && target < 0) continue
+    if (target < -99 || target > 999) continue                   // keep target friendly
 
     return { numbers, operators, target, allowedOperators, level }
   }

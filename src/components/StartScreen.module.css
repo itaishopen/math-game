@@ -30,6 +30,33 @@
 .floatingSymbol:nth-child(5) { bottom: 12%; left: 12%; }
 .floatingSymbol:nth-child(6) { bottom: 18%; right: 10%; }
 
+/* Language picker */
+.langPicker {
+  display: flex;
+  gap: 8px;
+  align-self: flex-end;
+  margin-bottom: -20px;
+}
+
+.langBtn {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.75);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.langBtn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.langBtnActive {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--purple);
+  border-color: transparent;
+}
+
 /* Hero block */
 .hero {
   display: flex;
@@ -40,8 +67,14 @@
 }
 
 .logo {
-  font-size: 5rem;
+  width: 80px;
+  height: 80px;
   animation: bounce 2.5s ease-in-out infinite;
+}
+
+.btnIcon {
+  vertical-align: middle;
+  margin-right: 8px;
 }
 
 .title {

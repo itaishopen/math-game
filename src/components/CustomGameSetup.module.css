@@ -65,6 +65,44 @@
   box-shadow: 0 4px 14px color-mix(in srgb, var(--op-color, var(--purple)) 40%, transparent);
 }
 
+.optionToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+.optionToggle:hover:not(.optionToggleOn) {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.optionToggleOn {
+  border-color: var(--purple);
+  background: var(--purple-light);
+  color: var(--purple);
+}
+.optionCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
 .errorMsg {
   background: #fee2e2;
   color: var(--red);
