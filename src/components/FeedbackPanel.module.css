@@ -1,0 +1,24 @@
+.panel {
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: bounceIn 0.35s ease;
+}
+
+.correct   { background: #dcfce7; border: 2px solid #bbf7d0; }
+.incorrect { background: #fee2e2; border: 2px solid #fecaca; animation: shake 0.35s ease; }
+
+.icon      { font-size: 2.8rem; line-height: 1; }
+.headline  { font-size: 1.35rem; font-weight: 900; color: var(--text); }
+.points    { font-size: 1.1rem;  font-weight: 800; color: var(--green); }
+
+.detail    { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.yourLine,
+.solution  { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+
+.eqStr       { font-weight: 800; font-size: 1rem; }
+.eqStrWrong  { color: var(--red); }
+.eqStrRight  { color: var(--green); }

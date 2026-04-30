@@ -1,0 +1,119 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--purple-light);
+  border-radius: var(--radius);
+  padding: 20px 12px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.lhs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 1;
+  flex-wrap: nowrap;
+}
+
+.cellGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.number {
+  min-width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 0 8px;
+}
+
+.slot {
+  min-width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  font-size: 1.5rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.slotEmpty {
+  background: rgba(255, 255, 255, 0.6);
+  color: #c4b5fd;
+  border: 2.5px dashed #c4b5fd;
+}
+
+.slotFilled {
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  box-shadow: 0 3px 12px rgba(124, 58, 237, 0.35);
+  animation: popIn 0.18s ease;
+}
+
+.slotActive {
+  border-color: var(--purple) !important;
+  animation: pulseRing 1.4s ease-in-out infinite;
+}
+
+.equals {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.target {
+  min-width: 60px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 1.5rem;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+/* Compact mode for 4+ numbers */
+.compact .number,
+.compact .slot {
+  min-width: 42px;
+  height: 42px;
+  font-size: 1.15rem;
+}
+.compact .target {
+  height: 42px;
+  font-size: 1.15rem;
+  min-width: 52px;
+}
+.compact .equals { font-size: 1.4rem; }
+.compact .lhs    { gap: 5px; }
+.compact .cellGroup { gap: 5px; }
+.compact { gap: 6px; padding: 14px 10px; }
+
+@media (max-width: 480px) {
+  .number, .slot { min-width: 40px; height: 40px; font-size: 1.1rem; }
+  .target        { height: 40px; font-size: 1.1rem; }
+  .compact .number,
+  .compact .slot  { min-width: 34px; height: 34px; font-size: 0.95rem; }
+  .compact .target { height: 34px; font-size: 0.95rem; min-width: 44px; }
+}

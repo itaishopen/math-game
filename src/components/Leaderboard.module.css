@@ -1,0 +1,37 @@
+.card { gap: 16px; }
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--purple-light);
+  border-radius: var(--radius-sm);
+  transition: transform 0.1s;
+}
+.row:hover { transform: translateX(3px); }
+
+.rowTop { background: linear-gradient(90deg, #fef9c3, #fef3c7); }
+
+.rank  { font-size: 1.4rem; min-width: 36px; text-align: center; }
+.info  { display: flex; flex-direction: column; flex: 1; }
+.name  { font-weight: 800; font-size: 1rem; color: var(--text); }
+.meta  { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+.score { font-size: 1.25rem; font-weight: 900; color: var(--purple); }

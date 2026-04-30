@@ -1,0 +1,93 @@
+.startScreen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Floating background symbols */
+.floatingSymbol {
+  position: absolute;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.18);
+  user-select: none;
+  pointer-events: none;
+  animation: floatSym 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.1s);
+}
+.floatingSymbol:nth-child(1) { top:  8%; left:  6%; }
+.floatingSymbol:nth-child(2) { top: 15%; right: 8%; }
+.floatingSymbol:nth-child(3) { top: 50%; left:  3%; }
+.floatingSymbol:nth-child(4) { top: 55%; right: 4%; }
+.floatingSymbol:nth-child(5) { bottom: 12%; left: 12%; }
+.floatingSymbol:nth-child(6) { bottom: 18%; right: 10%; }
+
+/* Hero block */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 5rem;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+
+.title {
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.05;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 600;
+  max-width: 300px;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.actions :global(.btn-primary) {
+  background: #fff;
+  color: var(--purple);
+  font-size: 1.2rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+.actions :global(.btn-primary):hover {
+  background: #f5f3ff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.actions :global(.btn-ghost) {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.actions :global(.btn-ghost):hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
