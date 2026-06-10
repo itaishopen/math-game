@@ -1,5 +1,6 @@
 import { useLang } from '../i18n/LangContext.jsx'
 import { OPERATOR_LABELS } from '../constants/operators.js'
+import { fFormat } from '../utils/fraction.js'
 import styles from './FeedbackPanel.module.css'
 import partyIcon    from '../assets/icons/party.svg'
 import incorrectIcon from '../assets/icons/incorrect.svg'
@@ -8,7 +9,7 @@ import trophyIcon   from '../assets/icons/trophy.svg'
 function buildEquationStr(numbers, operators) {
   return numbers
     .map((n, i) =>
-      i < operators.length ? `${n} ${OPERATOR_LABELS[operators[i]]}` : String(n)
+      i < operators.length ? `${fFormat(n)} ${OPERATOR_LABELS[operators[i]]}` : fFormat(n)
     )
     .join(' ')
 }
@@ -45,7 +46,7 @@ export default function FeedbackPanel({
           </p>
           <p className={styles.solution}>
             {t('feedback.solution')}{' '}
-            <span className={`${styles.eqStr} ${styles.eqStrRight}`}>{correctEq} = {target}</span>
+            <span className={`${styles.eqStr} ${styles.eqStrRight}`}>{correctEq} = {fFormat(target)}</span>
           </p>
         </div>
       )}
