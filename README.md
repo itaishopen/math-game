@@ -30,7 +30,8 @@ The app is pure client-side — no backend, no database, no accounts.
 ## Features
 
 - **3 difficulty levels** — Easy (2 numbers, + −), Medium (3 numbers, + − ×), Hard (4 numbers, + − × ÷)
-- **Custom mode** — choose the number count, which operators to include, and a time limit
+- **3 fraction levels** — practice with two fractions: addition & subtraction, multiplication, and division (answers stay exact and are shown as reduced fractions)
+- **Custom mode** — choose the number count, which operators to include, and whether to play with whole numbers, fractions, or a mix of both
 - **Leaderboard** — top scores saved locally by name
 - **Hebrew / English / Dutch** — full RTL support with a language toggle
 - **Sound feedback** — synthesized tones for correct answers, mistakes, and level completion

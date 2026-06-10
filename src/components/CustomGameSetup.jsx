@@ -7,8 +7,15 @@ export default function CustomGameSetup({ onStart, onBack }) {
   const { t } = useLang()
   const [count,         setCount]         = useState(3)
   const [operators,     setOperators]     = useState(['+', '-'])
+  const [valueType,     setValueType]     = useState('number')
   const [allowNegative, setAllowNegative] = useState(false)
   const [error,         setError]         = useState('')
+
+  const VALUE_TYPES = [
+    ['number',   'typeNumbers'],
+    ['fraction', 'typeFractions'],
+    ['mixed',    'typeBoth'],
+  ]
 
   function toggleOp(id) {
     setError('')
@@ -22,7 +29,7 @@ export default function CustomGameSetup({ onStart, onBack }) {
       setError(t('customSetup.errorNoOp'))
       return
     }
-    onStart({ count, operators, numRange: [1, 12], allowNegative })
+    onStart({ count, operators, numRange: [1, 12], allowNegative, valueType })
   }
 
   return (
@@ -60,6 +67,21 @@ export default function CustomGameSetup({ onStart, onBack }) {
               onClick={() => toggleOp(op.id)}
             >
               {op.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.section}>
+        <label className={styles.label}>{t('customSetup.valueType')}</label>
+        <div className={styles.typeRow}>
+          {VALUE_TYPES.map(([val, key]) => (
+            <button
+              key={val}
+              className={`${styles.typeBtn} ${valueType === val ? styles.typeBtnOn : ''}`}
+              onClick={() => setValueType(val)}
+            >
+              {t(`customSetup.${key}`)}
             </button>
           ))}
         </div>

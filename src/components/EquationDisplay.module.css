@@ -93,6 +93,37 @@
   flex-shrink: 0;
 }
 
+/* Stacked fraction rendering */
+.frac {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 1;
+}
+.fracSign {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+.fracStack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.fracNum,
+.fracDen {
+  font-size: 1.05rem;
+  font-weight: 900;
+  padding: 1px 2px;
+}
+.fracBar {
+  width: 100%;
+  min-width: 16px;
+  height: 2.5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
 /* Compact mode for 4+ numbers */
 .compact .number,
 .compact .slot {
@@ -105,6 +136,9 @@
   font-size: 1.15rem;
   min-width: 52px;
 }
+.compact .fracNum,
+.compact .fracDen { font-size: 0.8rem; }
+.compact .fracSign { font-size: 1rem; }
 .compact .equals { font-size: 1.4rem; }
 .compact .lhs    { gap: 5px; }
 .compact .cellGroup { gap: 5px; }

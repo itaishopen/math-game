@@ -5,8 +5,19 @@ import sproutIcon   from '../assets/icons/sprout.svg'
 import fireIcon     from '../assets/icons/fire.svg'
 import lightningIcon from '../assets/icons/lightning.svg'
 import gearIcon     from '../assets/icons/gear.svg'
+import fractionAddIcon from '../assets/icons/fraction-add.svg'
+import fractionMulIcon from '../assets/icons/fraction-mul.svg'
+import fractionDivIcon from '../assets/icons/fraction-div.svg'
 
-const LEVEL_ICONS = { sprout: sproutIcon, fire: fireIcon, lightning: lightningIcon, gear: gearIcon }
+const LEVEL_ICONS = {
+  sprout: sproutIcon,
+  fire: fireIcon,
+  lightning: lightningIcon,
+  gear: gearIcon,
+  'fraction-add': fractionAddIcon,
+  'fraction-mul': fractionMulIcon,
+  'fraction-div': fractionDivIcon,
+}
 
 export default function LevelSelect({ onSelect, onBack }) {
   const { t } = useLang()
